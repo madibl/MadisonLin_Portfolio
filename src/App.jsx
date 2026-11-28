@@ -9,6 +9,7 @@ import navigationRule from '../assets/home/navigation-rule.svg'
 import './App.css'
 
 const projectsHref = `${import.meta.env.BASE_URL}projects/`
+const aboutHref = `${import.meta.env.BASE_URL}about/`
 
 const email = 'madisonblin05@gmail.com'
 
@@ -18,6 +19,8 @@ const flowerWindows = [
   { x: 779, y: 660, width: 216, height: 211, crop: [-230.56, -419.1, 377.31, 547.2], label: 'resume.txt' },
   { x: 384, y: 326, width: 228, height: 244, crop: [-45.18, -219.05, 357.46, 475.14], label: 'projects.exe', href: projectsHref },
   { x: 577, y: 213, width: 295, height: 165, crop: [-100.34, -264.42, 276.27, 699.75], label: 'aboutme.md', href: '#about' },
+  { x: 384, y: 326, width: 228, height: 244, crop: [-45.18, -219.05, 357.46, 475.14], label: 'projects.exe', href: '#projects' },
+  { x: 577, y: 213, width: 295, height: 165, crop: [-100.34, -264.42, 276.27, 699.75], label: 'aboutme.md', href: aboutHref },
 ]
 
 const markers = [
@@ -93,6 +96,8 @@ function App() {
         <nav className="navigation" aria-label="Main navigation">
           <a href="#about">about me</a>
           <a href={projectsHref}>projects</a>
+          <a href={aboutHref}>about me</a>
+          <a href="#projects">projects</a>
           <span>resume</span>
           <a href="#connect">connect</a>
           <img className="navigation-rule" src={navigationRule} width="617" height="2" alt="" />
@@ -117,7 +122,7 @@ function App() {
           <p>Connect with me:</p>
           <ul>
             <li><a href="https://github.com/madibl">GitHub</a></li>
-            <li>LinkedIn</li>
+            <li><a href="https://www.linkedin.com/in/madison-lin-51a947269/">LinkedIn</a></li>
             <li><a href={`mailto:${email}`}>{email}</a></li>
           </ul>
         </footer>
