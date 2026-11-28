@@ -8,13 +8,15 @@ import connectors from '../assets/home/lotus-connectors.svg'
 import navigationRule from '../assets/home/navigation-rule.svg'
 import './App.css'
 
+const projectsHref = `${import.meta.env.BASE_URL}projects/`
+
 const email = 'madisonblin05@gmail.com'
 
 const flowerWindows = [
   { x: 478, y: 68, width: 312, height: 391, crop: [-63.14, -73.48, 261.22, 295.29] },
   { x: 725, y: 404, width: 318, height: 182, crop: [-139.62, -342.47, 256.29, 634.39] },
   { x: 779, y: 660, width: 216, height: 211, crop: [-230.56, -419.1, 377.31, 547.2], label: 'resume.txt' },
-  { x: 384, y: 326, width: 228, height: 244, crop: [-45.18, -219.05, 357.46, 475.14], label: 'projects.exe', href: '#projects' },
+  { x: 384, y: 326, width: 228, height: 244, crop: [-45.18, -219.05, 357.46, 475.14], label: 'projects.exe', href: projectsHref },
   { x: 577, y: 213, width: 295, height: 165, crop: [-100.34, -264.42, 276.27, 699.75], label: 'aboutme.md', href: '#about' },
 ]
 
@@ -90,7 +92,7 @@ function App() {
       <main className="home">
         <nav className="navigation" aria-label="Main navigation">
           <a href="#about">about me</a>
-          <a href="#projects">projects</a>
+          <a href={projectsHref}>projects</a>
           <span>resume</span>
           <a href="#connect">connect</a>
           <img className="navigation-rule" src={navigationRule} width="617" height="2" alt="" />
