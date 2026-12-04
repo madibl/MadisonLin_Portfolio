@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import background from '../assets/about/background.png'
+import background from '../assets/about/background3.png'
 import texture from '../assets/about/type-texture.png'
 import lotus from '../assets/about/lotus.png'
 import orbit from '../assets/about/orbit.svg'
