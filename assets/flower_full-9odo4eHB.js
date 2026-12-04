@@ -1,0 +1,1 @@
+var e=`/assets/flower_full-DVQM2pTD.svg`;export{e as t};
