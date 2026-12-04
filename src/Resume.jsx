@@ -18,13 +18,12 @@ export default function Resume({ homeHref }) {
       <div className="resume-frame">
         <header className="resume-header">
           <a className="garden-home-link" href={homeHref}>← Home</a>
-          <p className="resume-file">resume.txt</p>
+          <p className="resume-file">resume</p>
           <h1 className="garden-title">Résumé</h1>
           <p className="resume-name">Madison Lin</p>
           <a className="resume-download" href={resumePdf} download="MadisonLinResume.pdf">
             <span aria-hidden="true">↓&nbsp;</span> Download PDF
           </a>
-          <img className="resume-lotus" src={lotus} alt="" />
         </header>
 
         <div className="resume-content">

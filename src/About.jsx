@@ -239,7 +239,7 @@ export default function About({ homeHref }) {
         <div className="about-sticky">
           <div className="about-frame">
             <header className="about-header">
-              <p className="about-file">about_me.md</p>
+              <p className="about-file">about_me</p>
               <h1 className="about-heading garden-title">About me</h1>
             </header>
             <ExperienceOrbit rotation={rotation} active={active} progress={progress} onSelect={selectExperience} />
