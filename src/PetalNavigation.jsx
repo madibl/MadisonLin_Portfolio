@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL
 const petals = [
   {
     id: 'about',
-    label: 'about_me.md',
+    label: 'about_me',
     destination: 'About me',
     href: `${base}about/`,
     art: [petalOne, 840, 280, 182, 161],
@@ -27,9 +27,9 @@ const petals = [
   },
   {
     id: 'resume',
-    label: 'resume.txt',
-    destination: 'Résumé and experience',
-    href: `${base}about/#experience-card`,
+    label: 'resume',
+    destination: 'Résumé',
+    href: `${base}resume/`,
     art: [petalTwo, 720, 526, 239, 135],
     title: [1050, 626],
     dot: [939, 609],
@@ -39,7 +39,7 @@ const petals = [
   },
   {
     id: 'projects',
-    label: 'projects.exe',
+    label: 'projects',
     destination: 'Projects',
     href: `${base}projects/`,
     art: [petalThree, 806, 412, 217, 154],

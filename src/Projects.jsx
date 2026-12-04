@@ -179,7 +179,7 @@ export default function Projects({ homeHref }) {
         <section className="projects-frame" aria-roledescription="carousel" aria-labelledby="projects-heading">
           <div className="projects-lotus" aria-hidden="true"><img src={lotus} alt="" /></div>
           <header className="projects-header">
-            <p className="projects-file">projects.exe</p>
+            <p className="projects-file">projects</p>
             <h1 className="garden-title" id="projects-heading">Projects</h1>
             <div className="project-heading" aria-live="polite" aria-atomic="true">
               <div className="project-heading-copy" key={project.title}>

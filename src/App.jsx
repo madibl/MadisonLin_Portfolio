@@ -19,7 +19,7 @@ const heatmapColumns = [
 function LeetCode() {
   return (
     <aside className="leetcode" aria-label="LeetCode">
-      <p>leetcode</p>
+      <p>leetcode heatmap [WIP]</p>
       <div className="heatmap" role="img" aria-label="LeetCode heatmap illustration">
         {heatmapColumns.map(([x, cells]) => (
           <div className="heatmap-column" key={x} style={{ '--column': x }}>
@@ -27,7 +27,6 @@ function LeetCode() {
           </div>
         ))}
       </div>
-      <p className="leetcode-caption">keeping skills sharp!</p>
       <p className="garden-note">[ grow a little, every day ]</p>
     </aside>
   )
