@@ -9,7 +9,7 @@
   font-family: 'Fira Code', ui-monospace, monospace;
   font-weight: 300;
   color: #211e16;
-  background: #baac7b;
+  background: var(--garden-ground);
   font-synthesis: none;
   line-height: 1.35;
 }

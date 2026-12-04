@@ -28,8 +28,8 @@ const petals = [
   {
     id: 'resume',
     label: 'resume.txt',
-    destination: 'Résumé and experience',
-    href: `${base}about/#experience-card`,
+    destination: 'Résumé',
+    href: `${base}resume/`,
     art: [petalTwo, 720, 526, 239, 135],
     title: [1050, 626],
     dot: [939, 609],
