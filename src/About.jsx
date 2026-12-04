@@ -1,7 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import background from '../assets/about/background3.png'
-import texture from '../assets/about/type-texture.png'
-import lotus from '../assets/about/lotus.png'
+import lotus from '../assets/pinkflower/ascii/flower_full.svg'
 import orbit from '../assets/about/orbit.svg'
 import dotFront from '../assets/about/dot-front.svg'
 import dotSide from '../assets/about/dot-side.svg'
@@ -171,9 +169,8 @@ function ExperienceOrbit({ rotation, active, progress, onSelect }) {
 
   return (
     <div className="experience-orbit" role="group" aria-label="Experience stops">
-      <div className="orbit-lotus"><img src={lotus} alt="" /></div>
       <img className="orbit-ring" src={orbit} alt="" />
-      <div className="orbit-lotus orbit-lotus-front"><img src={lotus} alt="" /></div>
+      <img className="orbit-lotus" src={lotus} alt="" />
       <div className="orbit-labels" style={{ opacity: labelOpacity }} aria-hidden="true">
         {dots.map(({ id, title, position }) => (
           <OrbitLabel key={id} title={title} position={position} />
@@ -237,14 +234,17 @@ export default function About({ homeHref }) {
   }
 
   return (
-    <main className="about-page" style={{ '--about-background': `url(${background})`, '--about-texture': `url(${texture})` }}>
+    <main className="about-page garden-page">
       <div className="about-scroll" ref={scroller} onScroll={updateScroll} tabIndex={0} aria-label="Scroll through my experience">
         <div className="about-sticky">
           <div className="about-frame">
-            <h1 className="about-heading"><span>ABOUT</span>{' '}<span>ME</span></h1>
+            <header className="about-header">
+              <p className="about-file">about_me.md</p>
+              <h1 className="about-heading garden-title">About me</h1>
+            </header>
             <ExperienceOrbit rotation={rotation} active={active} progress={progress} onSelect={selectExperience} />
-            <p className="about-scroll-prompt">scroll to see my experience.</p>
-            <a className="about-back" href={homeHref} aria-label="Back to home">←</a>
+            <p className="about-scroll-prompt">Scroll or select a point to explore my experience.</p>
+            <a className="about-back garden-home-link" href={homeHref}>← Home</a>
             <ExperienceCard experience={experiences[active]} />
           </div>
         </div>

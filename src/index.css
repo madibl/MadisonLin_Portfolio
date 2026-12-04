@@ -1,10 +1,50 @@
 :root {
+  --garden-ground: #25211f;
+  --garden-ink: #ffe8c9;
+  --garden-rose: #f2a9ad;
+  --garden-glow: #edb47e85;
+  --garden-line: #ffe8c965;
+  --garden-panel: #282222f2;
+  --garden-display: 'Pixelify Sans', ui-monospace, monospace;
   font-family: 'Fira Code', ui-monospace, monospace;
   font-weight: 300;
   color: #211e16;
   background: #baac7b;
   font-synthesis: none;
   line-height: 1.35;
+}
+
+.garden-page {
+  min-height: 100svh;
+  background: var(--garden-ground) url('../assets/background/background4.jpg') center / cover no-repeat;
+  color: var(--garden-ink);
+}
+
+.garden-page :focus-visible {
+  outline-color: var(--garden-rose);
+}
+
+.garden-title {
+  font-family: var(--garden-display);
+  font-weight: 400;
+  line-height: .95;
+  text-shadow: 0 0 .24em var(--garden-glow);
+}
+
+.garden-home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  white-space: nowrap;
+  font-size: max(.75rem, calc(15 * var(--u)));
+  text-decoration: none;
+}
+
+.garden-home-link:hover {
+  color: var(--garden-rose);
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 *, *::before, *::after {

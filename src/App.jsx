@@ -1,5 +1,4 @@
 import lettering from '../assets/lettering/portfolio.png'
-import background from '../assets/background/background4.jpg'
 import cat from '../assets/home/cat.png'
 import flower from '../assets/home/flower.png'
 import PetalNavigation from './PetalNavigation.jsx'
@@ -36,7 +35,7 @@ function LeetCode() {
 
 function App() {
   return (
-    <div className="site" style={{ '--background-art': `url(${background})` }}>
+    <div className="site garden-page">
       <main className="home">
         <h1 className="site-title">
           <span className="visually-hidden">Madison Lin Portfolio</span>

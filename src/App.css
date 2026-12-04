@@ -1,11 +1,5 @@
 .site {
-  --garden-ground: #25211f;
-  --garden-ink: #ffe8c9;
-  --garden-rose: #f2a9ad;
-  --garden-glow: #edb47e85;
   container-type: inline-size;
-  min-height: 100svh;
-  background: #baac7b var(--background-art) center / cover no-repeat;
 }
 
 .home {
