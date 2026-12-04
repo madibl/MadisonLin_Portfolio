@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Explore Madison Lin’s interactive 3D graphics town." />
+    <title>Graphics’ Town | Madison Lin</title>
+    <link vite-ignore rel="stylesheet" href="demo.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.180.0/build/three.module.js",
+          "three/": "https://unpkg.com/three@0.180.0/",
+          "three/webgpu": "https://unpkg.com/three@0.180.0/build/three.webgpu.js",
+          "three/tsl": "https://unpkg.com/three@0.180.0/build/three.tsl.js",
+          "CS559/": "./libs/CS559/",
+          "CS559-Framework/": "./libs/CS559-Framework/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <a href="../">Back to Projects</a>
+      <h1>Graphics’ Town</h1>
+      <p id="controls">Drag to orbit, scroll or pinch to zoom, and use World Controls to change cameras or pause the scene.</p>
+      <p id="status" role="status">Loading the town…</p>
+      <noscript>Enable JavaScript to explore the town.</noscript>
+      <div id="town" aria-describedby="controls" hidden></div>
+      <details>
+        <summary>Credits</summary>
+        <ul>
+          <li>CS559 Graphics Town framework © 2026 Michael Gleicher and course staff, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</li>
+          <li><a href="https://sketchfab.com/3d-models/pikachu-bdd57b2bf2374bb89251c083cb2d834e">Pikachu model by gaddiellartey2010</a>.</li>
+          <li><a href="https://sketchfab.com/3d-models/pidgey-312591c6f0894d59985c57ddd77e4c66">Pidgey model by nguyenlouis32</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+          <li><a href="https://www.deviantart.com/jormxdos/art/Pokemon-Center-Logo-933639125">Pokémon Center logo by JorMxDos</a>.</li>
+          <li><a href="https://uberren.tumblr.com/">Water texture by uberren</a>.</li>
+        </ul>
+      </details>
+    </main>
+    <script vite-ignore type="module">
+      const status = document.querySelector('#status')
+      try {
+        const { startTown } = await import('./demo.js')
+        await startTown(document.querySelector('#town'))
+        status.hidden = true
+      } catch (error) {
+        status.textContent = 'The town could not load. Check your connection and try a browser with WebGPU or WebGL 2 support.'
+        console.error(error)
+      }
+    </script>
+  </body>
+</html>

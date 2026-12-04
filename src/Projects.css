@@ -604,3 +604,11 @@
     88%, 100% { opacity: 1; }
   }
 }
+
+.project-demo-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--garden-rose);
+  text-underline-offset: .2em;
+}
