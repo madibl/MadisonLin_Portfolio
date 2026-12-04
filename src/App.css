@@ -1,7 +1,5 @@
 .site {
   container-type: inline-size;
-  min-height: 100svh;
-  background: #baac7b var(--background-art) center / cover no-repeat;
 }
 
 .home {
@@ -11,29 +9,8 @@
   isolation: isolate;
   min-height: max(100svh, calc(871 * var(--u)));
   overflow: clip;
-  color: #000;
+  color: var(--garden-ink);
   font-size: calc(16 * var(--u));
-}
-
-.navigation {
-  position: absolute;
-  z-index: 4;
-  top: calc(38 * var(--u));
-  left: calc(895 * var(--u));
-  display: grid;
-  grid-template-columns: 176fr 146fr 128fr 128fr;
-  align-items: start;
-  width: calc(617 * var(--u));
-  height: calc(45 * var(--u));
-  padding-left: calc(39 * var(--u));
-}
-
-.navigation-rule {
-  position: absolute;
-  inset: auto 0 0;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
 }
 
 .home a {
@@ -44,11 +21,15 @@
   text-decoration: underline;
 }
 
+.home a:focus-visible {
+  outline-color: var(--garden-rose);
+}
+
 .lettering {
   position: absolute;
   z-index: 3;
   pointer-events: none;
-  filter: drop-shadow(0 0 calc(9 * var(--u)) #ffeaaa);
+  filter: drop-shadow(0 0 calc(9 * var(--u)) var(--garden-glow));
 }
 
 .lettering > img {
@@ -88,7 +69,7 @@
   position: absolute;
   z-index: 2;
   font: 400 calc(24 * var(--u)) / 1.2 'Pixelify Sans', ui-monospace, monospace;
-  color: #fff;
+  color: inherit;
 }
 
 .about {
@@ -145,11 +126,11 @@
   opacity: .7;
 }
 
-.heatmap-column [data-level="0"] { --cell: #9e9565; }
-.heatmap-column [data-level="1"] { --cell: #cdbb84; }
-.heatmap-column [data-level="2"] { --cell: #e1cd90; }
-.heatmap-column [data-level="3"] { --cell: #eedca5; }
-.heatmap-column [data-level="4"] { --cell: #fff9da; }
+.heatmap-column [data-level="0"] { --cell: #5c4541; }
+.heatmap-column [data-level="1"] { --cell: #a96774; }
+.heatmap-column [data-level="2"] { --cell: #d68c99; }
+.heatmap-column [data-level="3"] { --cell: var(--garden-rose); }
+.heatmap-column [data-level="4"] { --cell: var(--garden-ink); }
 
 .heatmap-column :is([data-level="1"], [data-level="2"], [data-level="3"], [data-level="4"]) {
   box-shadow: 0 0 calc(4 * var(--u)) var(--cell);
@@ -157,80 +138,94 @@
 
 .flower-stage {
   position: absolute;
-  top: calc(65 * var(--u));
-  left: calc(280 * var(--u));
-  width: calc(820 * var(--u));
-  height: calc(806 * var(--u));
-}
-
-.stage-item {
-  position: absolute;
-  left: calc(var(--x) * var(--u));
-  top: calc(var(--y) * var(--u));
-  width: calc(var(--w) * var(--u));
-  height: calc(var(--h) * var(--u));
-}
-
-.lotus-bitmap {
-  transform: rotate(.62deg);
-  filter: drop-shadow(0 0 calc(10 * var(--u)) #ffeaaaaa);
-}
-
-.marker {
-  border: max(1px, var(--u)) solid #fff5f5;
-  background: #e29c9654;
-}
-
-.coordinate,
-.flower-window {
-  font-size: calc(15 * var(--u));
-}
-
-.lotus-bitmap,
-.connector-lines,
-.marker,
-.coordinate {
+  z-index: 2;
+  top: calc(236 * var(--u));
+  left: calc(324 * var(--u));
+  width: calc(814 * var(--u));
   pointer-events: none;
 }
 
-.flower-window {
+.petal-map {
   display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-.window-pane {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  box-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) #0004;
+.petal-art image {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.window-pane::after {
+.petal-hit,
+.petal-dot-hit,
+.petal-label-hit {
+  fill: transparent;
+  pointer-events: fill;
+  cursor: pointer;
+}
+
+.petal-label {
+  fill: var(--garden-ink);
+  font: 400 15px 'Fira Code', monospace;
+  pointer-events: painted;
+  cursor: pointer;
+}
+
+.petal-link:focus-visible .petal-hit {
+  stroke: var(--garden-rose);
+  stroke-width: 2px;
+}
+
+.petal-map:has(.petal-link-about:is(:hover, :focus-visible)) [data-petal='about'],
+.petal-map:has(.petal-link-projects:is(:hover, :focus-visible)) [data-petal='projects'],
+.petal-map:has(.petal-link-resume:is(:hover, :focus-visible)) [data-petal='resume'] {
+  filter: brightness(1.25) url(#flower-petal-glow);
+}
+
+.petal-link:is(:hover, :focus-visible) .petal-dot-hit {
+  fill: #f2a9ad40;
+}
+
+.petal-link:hover .petal-label,
+.petal-link:focus-visible .petal-label {
+  fill: var(--garden-rose);
+  stroke: var(--garden-ground);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  text-decoration: underline;
+}
+
+.garden-kicker,
+.garden-credit {
   position: absolute;
-  inset: 0;
-  border: max(1px, calc(3 * var(--u))) solid white;
+  left: calc(94 * var(--u));
+  font-size: calc(15 * var(--u));
+}
+
+.garden-kicker { top: calc(305 * var(--u)); }
+.garden-credit { top: calc(810 * var(--u)); font-size: calc(13 * var(--u)); }
+
+.garden-note {
+  margin-top: calc(6 * var(--u));
+  font: 300 calc(14 * var(--u)) / 1.4 'Fira Code', monospace;
+  text-align: right;
+}
+
+.contact::before {
   content: '';
+  position: absolute;
+  top: calc(-35 * var(--u));
+  width: calc(174 * var(--u));
+  height: max(1px, calc(2 * var(--u)));
+  background: currentColor;
+  opacity: .55;
 }
 
-.window-pane-muted {
-  opacity: .75;
-}
-
-.window-pane img,
 .doodle img {
   position: absolute;
   max-width: none;
-}
-
-.window-label {
-  position: absolute;
-  bottom: 100%;
-  left: 0;
-  display: grid;
-  place-items: center;
-  width: calc(114 * var(--u));
-  height: calc(19 * var(--u));
-  background: white;
-  white-space: nowrap;
 }
 
 .doodle {
@@ -246,12 +241,12 @@
 }
 
 .cat {
-  top: calc(186.9 * var(--u));
-  left: calc(294.87 * var(--u));
-  width: calc(100.361 * var(--u));
-  height: calc(89.281 * var(--u));
+  top: calc(202.2 * var(--u));
+  left: calc(480.26 * var(--u));
+  width: calc(91.479 * var(--u));
+  height: calc(81.38 * var(--u));
   transform: rotate(9.81deg);
-  filter: drop-shadow(0 0 calc(5 * var(--u)) #ffeaaa);
+  filter: drop-shadow(0 0 calc(5 * var(--u)) var(--garden-glow));
 }
 
 .cat img {
@@ -262,8 +257,8 @@
 }
 
 .doodle-flower {
-  width: calc(75.967 * var(--u));
-  height: calc(69.228 * var(--u));
+  width: calc(69.243 * var(--u));
+  height: calc(63.101 * var(--u));
 }
 
 .doodle-flower img {
@@ -274,15 +269,29 @@
 }
 
 .doodle-flower-upper {
-  top: calc(490.38 * var(--u));
-  left: calc(1120.73 * var(--u));
-  transform: rotate(-156.22deg);
+  top: calc(483.73 * var(--u));
+  left: calc(1220.85 * var(--u));
+  --doodle-angle: -156.22deg;
+  rotate: var(--doodle-angle);
 }
 
 .doodle-flower-lower {
-  top: calc(606.63 * var(--u));
-  left: calc(1370.41 * var(--u));
-  transform: rotate(31.04deg);
+  top: calc(592.05 * var(--u));
+  left: calc(1444.23 * var(--u));
+  --doodle-angle: 31.04deg;
+  rotate: var(--doodle-angle);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .doodle-flower {
+    animation: garden-doodle-sway 6s linear infinite;
+  }
+}
+
+@keyframes garden-doodle-sway {
+  0%, 50% { animation-timing-function: ease-in-out; }
+  0%, 100% { rotate: var(--doodle-angle); }
+  50% { rotate: calc(var(--doodle-angle) - 18deg); }
 }
 
 @media (max-width: 850px) {
@@ -297,24 +306,14 @@
     font-size: .875rem;
   }
 
-  .navigation,
+  .garden-kicker,
+  .garden-credit,
   .about,
   .flower-stage,
   .leetcode,
   .contact {
     position: relative;
     inset: auto;
-  }
-
-  .navigation {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: .5rem;
-    width: 100%;
-    height: auto;
-    min-height: 44px;
-    padding: 0;
   }
 
   .site-title {
@@ -354,18 +353,35 @@
     margin-top: .25rem;
   }
 
-  .flower-stage {
-    align-self: start;
-    justify-self: center;
-    isolation: isolate;
-    overflow: clip;
+  .garden-kicker,
+  .garden-credit,
+  .garden-note {
+    font-size: .75rem;
   }
 
-  .window-label {
-    width: max-content;
-    height: auto;
-    padding: 1px 3px;
-    font-size: clamp(.625rem, 2vw, .875rem);
+  .garden-credit { order: 1; }
+
+  .contact::before { display: none; }
+
+  .flower-stage {
+    width: 100%;
+  }
+
+  .petal-label {
+    font-size: 28px;
+    paint-order: stroke;
+    stroke: var(--garden-ground);
+    stroke-width: 2px;
+  }
+
+  .petal-link-about .petal-label,
+  .petal-link-resume .petal-label {
+    text-anchor: end;
+    transform: translateX(74px);
+  }
+
+  .petal-label-hit {
+    pointer-events: none;
   }
 
   .leetcode {

@@ -1,0 +1,36 @@
+.ascii-wind {
+  position: fixed;
+  z-index: 8;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  contain: strict;
+}
+
+.ascii-wind span {
+  position: absolute;
+  top: var(--wind-top);
+  left: 0;
+  white-space: pre;
+  color: #fefdeb;
+  font: 400 var(--wind-size) / 1 'Fira Code', monospace;
+  text-shadow: 0 0 4px #ffdf9380;
+  animation: ascii-wind-drift var(--wind-duration) linear var(--wind-delay) infinite;
+}
+
+@keyframes ascii-wind-drift {
+  0% { translate: -8vw 0; opacity: 0; }
+  12% { opacity: .48; }
+  29% { translate: 26vw calc(var(--wind-sway) * .6); }
+  61% { translate: 64vw calc(var(--wind-sway) * -.25); }
+  85% { opacity: .48; }
+  100% { translate: 108vw var(--wind-sway); opacity: 0; }
+}
+
+@media (max-width: 700px) {
+  .ascii-wind span:nth-child(even) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ascii-wind { display: none; }
+}

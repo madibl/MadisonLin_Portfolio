@@ -1,7 +1,5 @@
 import { useRef, useState } from 'react'
-import background from '../assets/projects/background.png'
-import lotus from '../assets/projects/lotus.png'
-import dots from '../assets/projects/lotus-dots.png'
+import lotus from '../assets/pinkflower/ascii/flower_full.svg'
 import { projects } from './projects.js'
 import './Projects.css'
 
@@ -176,13 +174,13 @@ export default function Projects({ homeHref }) {
   }
 
   return (
-    <main className="projects-page" style={{ '--project-background': `url(${background})` }}>
+    <main className="projects-page garden-page">
       <div className="projects-scroll" ref={scroller} onScroll={handleScroll} onKeyDown={handleKeys} tabIndex={0} aria-label="Scroll through projects">
         <section className="projects-frame" aria-roledescription="carousel" aria-labelledby="projects-heading">
           <div className="projects-lotus" aria-hidden="true"><img src={lotus} alt="" /></div>
           <header className="projects-header">
-            <p className="projects-file">03 / PROJECTS.EXE</p>
-            <h1 id="projects-heading">Projects</h1>
+            <p className="projects-file">projects.exe</p>
+            <h1 className="garden-title" id="projects-heading">Projects</h1>
             <div className="project-heading" aria-live="polite" aria-atomic="true">
               <div className="project-heading-copy" key={project.title}>
                 <h2>{project.title}</h2>
@@ -193,12 +191,11 @@ export default function Projects({ homeHref }) {
           <article className="project-slide" aria-label={project.title}>
             <ProjectWheel turn={turn} active={active} onStep={step} />
             <footer className="project-summary">
-              <div className="projects-dots" aria-hidden="true"><img src={dots} alt="" /></div>
               <div className="project-summary-copy" key={project.title}>
                 <p>{project.overview}</p>
                 {project.detail && <p>{project.detail}</p>}
               </div>
-              <a className="projects-back" href={homeHref} aria-label="Back to home">←</a>
+              <a className="projects-back garden-home-link" href={homeHref}>← Home</a>
               <div className="project-controls" role="group" aria-label="Browse projects">
                 <button type="button" onClick={() => step(-1)} aria-label="Previous project">←</button>
                 <span className="project-count" aria-label={`Project ${active + 1} of ${projectCount}`}>{active + 1} / {projectCount}</span>
