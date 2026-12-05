@@ -194,6 +194,9 @@ export default function Projects({ homeHref }) {
               <div className="project-summary-copy" key={project.title}>
                 <p>{project.overview}</p>
                 {project.detail && <p>{project.detail}</p>}
+                {project.demoPath && (
+                  <p><a className="project-demo-link" href={import.meta.env.BASE_URL + project.demoPath}>Open live demo</a></p>
+                )}
               </div>
               <a className="projects-back garden-home-link" href={homeHref}>← Home</a>
               <div className="project-controls" role="group" aria-label="Browse projects">

@@ -96,4 +96,16 @@ export const projects = [
     overview: 'ForkLore is a collaborative writing app for branching stories. I built a React editor that lets authors branch from any chapter and see where each choice leads.',
     detail: 'I built eight Spring Boot endpoints that protect the opening chapter, allow chapter deletion only at the ends, and reject choice deletions that would strand a chapter. I wrote 71 backend and frontend tests, set up Docker and GitLab CI, and served as product owner for two sprints.',
   },
+  {
+    title: 'Graphics’ Town',
+    category: 'Computer Graphics',
+    stack: 'JavaScript · Three.js · CS559',
+    demoPath: 'projects/graphics-town/',
+    stages: [
+      ['Model', ['Build the town'], 'Custom building and tree geometry'],
+      ['Animate', ['Bring it to life'], 'Moving water and animated Pokémon'],
+      ['Explore', ['Change the view'], 'Orbit, fly, or follow an object'],
+    ],
+    overview: 'I built an interactive 3D town inspired by Cerulean City, with custom buildings, moving water, and Pokémon that travel through the scene.',
+  },
 ]
