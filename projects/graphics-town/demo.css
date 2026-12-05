@@ -1,0 +1,47 @@
+:root {
+  color-scheme: dark;
+  background: #25211f;
+  color: #ffe8c9;
+  font: 1rem/1.5 'Fira Code', ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 50rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.05;
+  margin: .45em 0 .3em;
+}
+
+a {
+  color: #f2a9ad;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #f2a9ad;
+  outline-offset: 4px;
+}
+
+#town canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+details {
+  margin-block-start: 1.25rem;
+}
+
+summary {
+  cursor: pointer;
+  width: fit-content;
+}
